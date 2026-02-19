@@ -11,6 +11,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class App {
   //protected readonly title = signal('week5testing');
+  
   firstname = '';
   lastname = '';
   fullDisplay = '';

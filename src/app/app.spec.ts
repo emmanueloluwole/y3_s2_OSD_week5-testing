@@ -2,6 +2,7 @@ import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { App } from './app';
 import { Testservice } from './testservice';
 import { FormsModule } from '@angular/forms';
+import { vi } from 'vitest';
 
 describe('App', () => {
   let component: App;
@@ -18,15 +19,15 @@ describe('App', () => {
     service = TestBed.inject(Testservice);
   });
 
-  // it('should call service.fullName when submit is clicked', () => {
-  //   service.fullName = jasmine.createSpy().and.returnValue('Doe, John');
+  it('should call service.fullName when submit is clicked', () => {
+    service.fullName = vi.fn().mockReturnValue('Doe, John');
 
-  //   component.firstname = 'John';
-  //   component.lastname = 'Doe';
-  //   component.submit();
+    component.firstname = 'John';
+    component.lastname = 'Doe';
+    component.submit();
 
-  //   expect(service.fullName).toHaveBeenCalledWith('John', 'Doe');
-  // });
+    expect(service.fullName).toHaveBeenCalledWith('John', 'Doe');
+  });
 
   it('should display "lastname, firstname" in the template', () => {
     component.firstname = 'John';
